@@ -1,0 +1,13 @@
+{
+  "name": "1501-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "1501 靜態部落格",
+  "scripts": {
+    "start": "browser-sync start --server --files \"**/*.html, assets/**/*\" --port 3000 --no-notify --no-ui",
+    "dev": "npm start"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.3"
+  }
+}

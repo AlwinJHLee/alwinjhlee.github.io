@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章標題｜1501</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body data-root="../" data-page="post">
+  <!--
+    新增文章步驟：
+    1. 複製此檔，改名為 YYYY-MM-DD-英文代稱.html（放在 posts/ 資料夾）
+    2. 修改上方 <title> 與下方 <h1> 的標題，並在 post-content 裡寫內文
+    3. 縮圖放到 assets/img/posts/
+    4. 在 assets/js/posts.js 加上一筆資料（標題、日期、主題、縮圖、說明、網址）
+    標題、日期、主題標籤、封面圖與上一篇／下一篇會依 posts.js 的資料自動顯示。
+  -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <article class="post">
+      <header id="post-header"><h1 class="post-title">文章標題</h1></header>
+
+      <div class="post-content">
+        <p>第一段內文。</p>
+
+        <h2>小標題</h2>
+        <p>內文段落。</p>
+        <img src="../assets/img/posts/你的圖片.jpg" alt="圖片說明">
+      </div>
+    </article>
+
+    <nav id="post-nav" aria-label="文章導覽"></nav>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="../assets/js/posts.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
