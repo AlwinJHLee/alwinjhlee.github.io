@@ -1,11 +1,11 @@
 /* ==========================================================
-   1501 — 共用頁首／頁尾、文章列表分頁、文章頁資訊
+   AWA日誌 — 共用頁首／頁尾、文章列表分頁、文章頁資訊
    文章資料來自 assets/js/posts.js（window.POSTS）
    ========================================================== */
 (function () {
   "use strict";
 
-  var SITE_NAME = "1501";
+  var SITE_NAME = "AWA日誌";
 
   // 主題設定：slug 要與 posts.js 裡的 category 相同
   var CATEGORIES = [
@@ -87,7 +87,7 @@
     el.className = "site-header";
     el.innerHTML =
       '<div class="container">' +
-        '<a class="brand" href="' + url("index.html") + '">' + esc(SITE_NAME) + '<span class="brand-dot">.</span></a>' +
+        '<a class="brand" href="' + url("index.html") + '">' + esc(SITE_NAME) + '<span class="brand-dot"></span></a>' +
         '<nav class="site-nav" id="site-nav" aria-label="主選單"><ul>' + items + "</ul></nav>" +
         '<div class="header-actions">' +
           '<button class="theme-toggle" type="button">' + ICON_MOON + ICON_SUN + "</button>" +
@@ -139,18 +139,21 @@
 
   /* ---------- 文章列表＋分頁 ---------- */
 
-  function cardHTML(p, showCategory) {
+  // 縮圖為底，疊上標題（上）與主題（下）
+  function cardHTML(p) {
     var c = catBySlug(p.category);
     return (
-      '<article class="card">' +
+      '<article class="card" style="--cat:' + c.color + '">' +
         '<a class="card-link" href="' + url(p.url) + '">' +
-          '<div class="card-thumb"><img src="' + esc(url(p.thumbnail)) + '" alt="" loading="lazy"></div>' +
-          '<div class="card-body">' +
-            '<div class="card-meta">' +
-              (showCategory ? '<span class="chip" style="--cat:' + c.color + '">' + esc(c.name) + "</span>" : "") +
-              '<time datetime="' + esc(p.date) + '">' + fmtDate(p.date) + "</time>" +
+          '<div class="card-thumb">' +
+            '<img src="' + esc(url(p.thumbnail)) + '" alt="" loading="lazy">' +
+            '<div class="card-overlay">' +
+              '<h2 class="card-title">' + esc(p.title) + "</h2>" +
+              '<span class="card-cat">' + esc(c.name) + "</span>" +
             "</div>" +
-            '<h2 class="card-title">' + esc(p.title) + "</h2>" +
+          "</div>" +
+          '<div class="card-body">' +
+            '<time class="card-date" datetime="' + esc(p.date) + '">' + fmtDate(p.date) + "</time>" +
             '<p class="card-excerpt">' + esc(p.excerpt) + "</p>" +
           "</div>" +
         "</a>" +
@@ -214,7 +217,7 @@
     }
 
     var slice = posts.slice((cur - 1) * pageSize, cur * pageSize);
-    list.innerHTML = slice.map(function (p) { return cardHTML(p, !slug); }).join("");
+    list.innerHTML = slice.map(function (p) { return cardHTML(p); }).join("");
 
     var pager = document.getElementById("pagination");
     if (pager) pager.innerHTML = paginationHTML(cur, total);
@@ -261,10 +264,34 @@
     }
   }
 
+  /* ---------- 回到頂端 ---------- */
+
+  function setupBackToTop() {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "back-to-top";
+    btn.setAttribute("aria-label", "回到頂端");
+    btn.title = "回到頂端";
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(btn);
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    function update() {
+      btn.classList.toggle("show", window.scrollY > 400);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
   renderHeader();
   renderFooter();
   renderShortcuts();
   renderCategoryHero();
   renderList();
   renderPost();
+  setupBackToTop();
 })();

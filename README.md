@@ -1,4 +1,4 @@
-# 1501
+# AWA日誌
 
 靜態部落格，直接部署在 GitHub Pages，不需要任何建置工具。
 
@@ -22,7 +22,7 @@ assets/img/posts/       文章縮圖
 ## 新增一篇文章
 
 1. 複製 `posts/_template.html`，改名為 `posts/2026-12-05-my-post.html`，修改標題與內文。
-2. 把縮圖放到 `assets/img/posts/`（建議 16:10，例如 1200×750 的 jpg）。
+2. 把縮圖放到 `assets/img/posts/`（建議 16:10，例如 1200×750 的 jpg）。縮圖只需要純圖片，不要放文字——列表上的主題與標題會自動疊在圖片下半部。
 3. 在 `assets/js/posts.js` 加入一筆：
 
 ```js

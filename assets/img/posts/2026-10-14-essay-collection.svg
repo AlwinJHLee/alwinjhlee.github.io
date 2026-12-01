@@ -8,6 +8,4 @@
   <rect width="800" height="500" fill="url(#g)"/>
   <circle cx="660" cy="90" r="150" fill="#fff" fill-opacity=".10"/>
   <circle cx="120" cy="460" r="200" fill="#fff" fill-opacity=".08"/>
-  <text x="400" y="270" text-anchor="middle" dominant-baseline="middle" font-family="Noto Serif TC, Songti TC, PMingLiU, serif" font-size="96" font-weight="700" fill="#fff" fill-opacity=".95">散文</text>
-  <text x="400" y="380" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="26" letter-spacing="8" fill="#fff" fill-opacity=".75">閱讀隨筆</text>
 </svg>
